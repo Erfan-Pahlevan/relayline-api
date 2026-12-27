@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-relayline}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-relayline}
     ports:
-      - "5433:5432"
+      - "${POSTGRES_PORT:-15433}:5432"
     volumes:
       # PostgreSQL 18+ stores versioned data under /var/lib/postgresql/<major>/docker
       - postgres_data:/var/lib/postgresql
